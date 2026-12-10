@@ -143,7 +143,7 @@ const Accomplishments = () => {
                 </div>
                 <div className="text-right">
                   <div className="text-2xl font-black text-neo-green tracking-tighter">
-                    {ghError ? "ERR" : commitEstimate}
+                    {ghError ? "--" : commitEstimate}
                   </div>
                   <p className="text-[8px] font-mono text-gray-500 uppercase">Commits</p>
                 </div>
@@ -156,7 +156,7 @@ const Accomplishments = () => {
                     Repositories
                   </div>
                   <div className="text-white font-black text-3xl tracking-tighter">
-                    {ghError ? "ERR" : repoCount}
+                    {ghError ? "--" : repoCount}
                   </div>
                 </div>
                 <div className="border-2 border-neo-green/30 bg-neo-black/60 p-4 hover:border-neo-green transition-colors shadow-[4px_4px_0_rgba(51,255,87,0.1)]">
@@ -164,7 +164,7 @@ const Accomplishments = () => {
                     Followers
                   </div>
                   <div className="text-white font-black text-3xl tracking-tighter">
-                    {ghError ? "ERR" : followerCount}
+                    {ghError ? "--" : followerCount}
                   </div>
                 </div>
                 <div className="border-2 border-neo-green/30 bg-neo-black/60 p-4 hover:border-neo-green transition-colors shadow-[4px_4px_0_rgba(51,255,87,0.1)]">
@@ -172,7 +172,7 @@ const Accomplishments = () => {
                     Commits
                   </div>
                   <div className="text-white font-black text-3xl tracking-tighter">
-                    {ghError ? "ERR" : commitEstimate}
+                    {ghError ? "--" : commitEstimate}
                   </div>
                 </div>
                 <div className="border-2 border-neo-green/30 bg-neo-black/60 p-4 hover:border-neo-green transition-colors shadow-[4px_4px_0_rgba(51,255,87,0.1)]">

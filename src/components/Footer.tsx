@@ -1,7 +1,7 @@
 import deskScene from "../assets/arijit-desk.png";
 
 const sitemap = [
-  { label: "Home", href: "#home" },
+  { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Research", href: "#publications" },
@@ -29,13 +29,10 @@ const Footer = () => {
       <div className="footer-content">
         <p className="footer-eyebrow"><span /> AVAILABLE FOR SELECT PROJECTS</p>
         <h2 id="footer-heading">Have an idea?<br /><em>Let’s make it real.</em></h2>
-        <a className="footer-email" href="mailto:contact@arijitroy.me">
-          contact@arijitroy.me <span aria-hidden="true">↗</span>
-        </a>
       </div>
 
       <div className="footer-bottom">
-        <a href="#home" className="footer-mark" aria-label="Back to the top">AR.</a>
+        <a href="#hero" className="footer-mark" aria-label="Back to the top">AR.</a>
         <nav aria-label="Footer navigation">
           {sitemap.map((link) => <a key={link.label} href={link.href}>{link.label}</a>)}
         </nav>
