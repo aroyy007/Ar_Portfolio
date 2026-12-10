@@ -1,11 +1,13 @@
-
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-boot="run">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ARIJIT ROY | Full Stack Developer</title>
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content="Arijit Roy - Full Stack Developer specializing in high-performance web experiences. IoT & AI Enthusiast, ICPC Regionalist." />
     <meta name="author" content="Arijit Roy" />
     <meta name="theme-color" content="#121212" />
@@ -13,14 +15,128 @@
     <meta property="og:title" content="ARIJIT ROY | Full Stack Developer" />
     <meta property="og:description" content="Full Stack Developer, IoT & AI Enthusiast, ICPC Regionalist" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/icon-512.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Boot screen: critical CSS lives here so it paints before the JS bundle loads. -->
+    <style>
+      html[data-boot="run"] { overflow: hidden; }
+      html[data-boot="skip"] #boot, html[data-boot="done"] #boot { display: none; }
+      #boot, #boot * { cursor: default; }
+      #boot {
+        position: fixed; inset: 0; z-index: 10000; overflow: hidden;
+        font-family: "JetBrains Mono", ui-monospace, monospace; color: #fffdf5;
+      }
+      .boot-half {
+        position: absolute; inset: 0; background-color: #121212;
+        background-image: radial-gradient(rgba(251,255,72,.16) 1.2px, transparent 1.4px);
+        background-size: 14px 14px;
+        transition: transform .7s cubic-bezier(.77,0,.18,1);
+        will-change: transform;
+      }
+      .boot-a { clip-path: polygon(0 0, 100% 0, 0 100%); }
+      .boot-b { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+      #boot.out .boot-a { transform: translate(-102%, -102%); }
+      #boot.out .boot-b { transform: translate(102%, 102%); }
+      .boot-slash { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .25s ease; }
+      #boot.out .boot-slash { opacity: 0; }
+      .boot-core {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 1.1rem; padding: 1.5rem;
+        transition: opacity .2s ease, transform .35s ease;
+      }
+      #boot.out .boot-core, #boot.out .boot-tag { opacity: 0; transform: scale(.94); }
+      .boot-reactor { width: min(46vw, 15rem); height: auto; filter: drop-shadow(0 0 18px rgba(251,255,72,.45)); }
+      .boot-spin { transform-origin: 100px 100px; animation: boot-spin 6s linear infinite; }
+      .boot-spin-rev { transform-origin: 100px 100px; animation: boot-spin 9s linear infinite reverse; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      .boot-pct {
+        display: flex; align-items: flex-start; line-height: .8;
+        font: 800 clamp(3.5rem, 11vw, 6.5rem) "Space Grotesk", sans-serif; letter-spacing: -.06em;
+        color: #fffdf5; -webkit-text-stroke: 0; text-shadow: 4px 4px 0 #ff2a2a;
+      }
+      .boot-pct small { font-size: .32em; margin: .2em 0 0 .15em; letter-spacing: 0; color: #fbff48; text-shadow: none; }
+      .boot-line {
+        min-height: 1.2em; font-size: clamp(.7rem, 2.4vw, .85rem); font-weight: 800;
+        letter-spacing: .14em; color: #fbff48; text-align: center;
+      }
+      .boot-bar { width: min(70vw, 20rem); height: 10px; border: 2px solid #fbff48; padding: 1px; }
+      .boot-bar i { display: block; height: 100%; width: 0; background: #fbff48; }
+      .boot-tag {
+        position: absolute; left: 1.25rem; bottom: 1rem; font-size: .65rem; font-weight: 700;
+        letter-spacing: .12em; opacity: .55; transition: opacity .2s ease;
+      }
+      @media (prefers-reduced-motion: reduce) { #boot { display: none; } }
+    </style>
   </head>
 
   <body>
+    <div id="boot" role="status" aria-live="polite" aria-label="Loading portfolio">
+      <div class="boot-half boot-a"></div>
+      <div class="boot-half boot-b"></div>
+      <svg class="boot-slash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="100" y1="0" x2="0" y2="100" stroke="#fbff48" stroke-width="3" vector-effect="non-scaling-stroke" />
+      </svg>
+      <div class="boot-core">
+        <svg class="boot-reactor" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <g class="boot-spin"><circle cx="100" cy="100" r="92" stroke="#fffdf5" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 9" /></g>
+          <g class="boot-spin-rev"><circle cx="100" cy="100" r="76" stroke="#ff2a2a" stroke-width="6" stroke-dasharray="46 18" /></g>
+          <circle cx="100" cy="100" r="58" stroke="#fffdf5" stroke-opacity=".18" stroke-width="8" />
+          <circle id="boot-ring" cx="100" cy="100" r="58" stroke="#fbff48" stroke-width="8" stroke-dasharray="364.4" stroke-dashoffset="364.4" transform="rotate(-90 100 100)" />
+          <path d="M100 74 L122.5 113 H77.5 Z" stroke="#fbff48" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="100" cy="100" r="7" fill="#fbff48" />
+        </svg>
+        <div class="boot-pct"><span id="boot-n">0</span><small>%</small></div>
+        <p class="boot-line" id="boot-line">WAKING THE SUIT</p>
+        <div class="boot-bar"><i id="boot-fill"></i></div>
+      </div>
+      <p class="boot-tag">AR / PORTFOLIO 2026</p>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement, boot = document.getElementById("boot");
+        var done = function () {
+          root.setAttribute("data-boot", "done");
+          window.dispatchEvent(new Event("boot:done"));
+        };
+        var seen = false;
+        try { seen = sessionStorage.getItem("ar-boot") === "1"; } catch (e) {}
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (seen || reduce) { root.setAttribute("data-boot", "skip"); return done(); }
+        try { sessionStorage.setItem("ar-boot", "1"); } catch (e) {}
+
+        var n = document.getElementById("boot-n"), fill = document.getElementById("boot-fill"),
+            ring = document.getElementById("boot-ring"), line = document.getElementById("boot-line");
+        var steps = [[0, "WAKING THE SUIT"], [25, "CALIBRATING REPULSORS"], [55, "SPIDER-SENSE: TINGLING"], [80, "BAT-SIGNAL: LIT"], [100, "SUITED UP"]];
+        var DURATION = 1700, start = null, finished = false;
+
+        function finish() {
+          if (finished) return; finished = true;
+          boot.classList.add("out");
+          setTimeout(done, 650);
+        }
+        function frame(t) {
+          if (finished) return;
+          if (start === null) start = t;
+          var p = Math.min((t - start) / DURATION, 1);
+          var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; // ease in-out
+          var v = Math.round(e * 100);
+          n.textContent = v;
+          fill.style.width = v + "%";
+          ring.style.strokeDashoffset = 364.4 * (1 - e);
+          for (var i = steps.length - 1; i >= 0; i--) { if (v >= steps[i][0]) { line.textContent = steps[i][1]; break; } }
+          if (p < 1) requestAnimationFrame(frame); else setTimeout(finish, 280);
+        }
+        requestAnimationFrame(frame);
+        boot.addEventListener("click", finish);
+        document.addEventListener("keydown", finish, { once: true });
+        setTimeout(finish, 4000); // failsafe
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

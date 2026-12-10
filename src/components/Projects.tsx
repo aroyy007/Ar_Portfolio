@@ -64,6 +64,38 @@ const projects: Project[] = [
   },
 ];
 
+
+interface RecentBuild {
+  title: string;
+  note: string;
+  tech: string[];
+  repo: string;
+  live?: string;
+}
+
+// Newer GitHub repos (checked against github.com/aroyy007 on 2026-12-11).
+const recentBuilds: RecentBuild[] = [
+  {
+    title: "FieldShift BD",
+    note: "NASA farm data in a farmer's own language. A Bangla and English helper that suggests what to grow next, and when.",
+    tech: ["Python", "NASA data"],
+    repo: "https://github.com/aroyy007/FieldShiftBD",
+    live: "https://field-shift-bd.vercel.app",
+  },
+  {
+    title: "SafeHer",
+    note: "Bengali voice-activated women's safety web app for Bangladesh. Alerts trusted contacts and shares live location, no install.",
+    tech: ["React 19", "FastAPI", "Mapbox"],
+    repo: "https://github.com/aroyy007/SafeHer",
+  },
+  {
+    title: "ai-writing-signs",
+    note: "Claude skill plus a Python scanner that finds and fixes signs of unedited AI writing in drafts.",
+    tech: ["Python", "Claude skill"],
+    repo: "https://github.com/aroyy007/ai-writing-signs",
+  },
+];
+
 // 3D Tilt Card Component
 const TiltCard = ({
   children,
@@ -150,7 +182,8 @@ const Projects = () => {
         {featuredProject && (
           <div className="reveal mb-12">
             <TiltCard className="group">
-              <article className="bg-white border-4 border-black shadow-hard overflow-hidden">
+              <article className="comic-card bg-white border-4 border-black shadow-hard overflow-hidden">
+                <span className="comic-burst" aria-hidden="true">OPEN FILE!</span>
                 <div className="grid grid-cols-1 md:grid-cols-2">
                   {/* Image */}
                   <div className="relative aspect-video md:aspect-auto overflow-hidden border-b-4 md:border-b-0 md:border-r-4 border-black">
@@ -223,7 +256,8 @@ const Projects = () => {
               }
             >
               <TiltCard className="group h-full">
-                <article className="bg-white border-4 border-black shadow-hard overflow-hidden h-full flex flex-col relative">
+                <article className="comic-card bg-white border-4 border-black shadow-hard overflow-hidden h-full flex flex-col relative">
+                  <span className="comic-burst" aria-hidden="true">OPEN FILE!</span>
                   {/* Image */}
                   <div className="relative aspect-video overflow-hidden border-b-4 border-black">
                     <img
@@ -285,6 +319,49 @@ const Projects = () => {
               </TiltCard>
             </div>
           ))}
+        </div>
+
+
+        {/* Recent builds */}
+        <div className="mt-20 reveal">
+          <h3 className="font-black uppercase text-3xl md:text-4xl tracking-tighter mb-8">
+            Recent builds
+          </h3>
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {recentBuilds.map((b) => (
+              <li key={b.title} className="group">
+                <article className="comic-card h-full flex flex-col bg-white border-4 border-black shadow-hard-sm p-5">
+                  <h4 className="font-black uppercase text-xl mb-2">{b.title}</h4>
+                  <p className="font-mono text-xs leading-relaxed text-gray-700 mb-4">{b.note}</p>
+                  <div className="flex gap-2 flex-wrap mb-5 mt-auto">
+                    {b.tech.map((t) => (
+                      <span key={t} className="neo-tag">{t}</span>
+                    ))}
+                  </div>
+                  <div className="flex gap-3 flex-wrap font-mono text-xs font-bold">
+                    <a
+                      href={b.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-11 inline-flex items-center gap-1 bg-neo-green border-2 border-black px-3 shadow-hard-sm neo-hover"
+                    >
+                      Repository <span aria-hidden="true">↗</span>
+                    </a>
+                    {b.live && (
+                      <a
+                        href={b.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-11 inline-flex items-center gap-1 bg-white border-2 border-black px-3 shadow-hard-sm neo-hover"
+                      >
+                        Live demo <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* View All Button */}

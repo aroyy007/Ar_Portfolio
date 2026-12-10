@@ -109,18 +109,35 @@ const Contact = () => {
     return () => observer.disconnect();
   }, []);
 
-  const onSubmit = (data: ContactFormData) => {
+  const onSubmit = async (data: ContactFormData) => {
+    // Formspree form ids are public (they sit in the endpoint URL). The env var lets you point at another form.
+    const formId = (import.meta.env.VITE_FORMSPREE_FORM_ID as string | undefined) || "xrpkenww";
+
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const res = await fetch(`https://formspree.io/f/${formId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+
       setSubmitted(true);
       toast({
         title: "Transmission Received!",
         description: "I'll get back to you soon.",
       });
       reset();
-      setTimeout(() => setSubmitted(false), 3000);
-    }, 1500);
+      setTimeout(() => setSubmitted(false), 4000);
+    } catch {
+      toast({
+        title: "Message not sent",
+        description: "Check your connection and try again, or email contact@arijitroy.me.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
